@@ -1,71 +1,54 @@
-# Session 01: course kickoff (run sheet, ~90 min)
+# Session 01: course kickoff (run sheet, ~75 min)
 
 Deck: https://claude.ai/artifact/5YtvRUgWJ6tdmbbrkVA6E2 (speaker notes on every slide)
 
-**Goal for today:** everyone leaves knowing the map (4 modules, one thread), how the
-course runs, and what to set up before Module 01. No heavy code.
+**Goal:** everyone leaves knowing what the course covers, why it matters, and how it runs.
 
-**Through-line:** "One model call is the easy part. Everything around it is engineering."
-Keep coming back to two ideas: the agent loop (send → check for tool calls → run tools,
-append results) and why a passing run needs tracing, monitoring and evals behind it.
+**Through-line:** three real stories of agents going wrong. Each module slide points back
+to the story it would have prevented ("Story: …" tags on the slides).
 
-## Before class (15 min)
+| Story | What happened | Missing piece | Module |
+|---|---|---|---|
+| The deleted database (Replit, Jul 2025) | Coding agent wiped a production DB during a code freeze; its account of what it did was wrong | Sandbox, human approval for destructive actions | 01, 03 |
+| The invented policy (Cursor, Apr 2025) | AI support bot invented a "one device per subscription" policy; users cancelled | Grounding in real docs, citations (RAG) | 02, 03 |
+| The chatbot's promise (Air Canada, Feb 2024) | Website chatbot gave wrong bereavement-fare advice; tribunal made the airline pay | Evals, limits on what the agent may promise | 03, 04 |
 
-- [ ] Fill the placeholders on slide 12 (sessions, duration, day/time, recordings, help channel, office hours)
-      and the repo link on slide 16
-- [ ] Have the starter agent-loop code ready to share for homework, with no API keys in it
-- [ ] Open a shared doc/whiteboard with 4 columns: Module 01 | 02 | 03 | 04 (for the activity)
+## Before class
+
+- [ ] Have the Slack invite / channel name ready to share
+- [ ] Skim the three stories once more (details are in slide 3's notes)
 
 ## Timeline
 
 | Time | Slide | Do | Point |
 |---|---|---|---|
-| 0:00 | 1 Cover | Welcome, today's agenda | Map, logistics, one activity |
-| 2:00 | 2 Hook | Tell it as a story: agent fixes a failing test; rerun with test runs timing out; then with a stale test tool | 5→13 calls, 3.6× tokens, same answer; stale tool: 0 errors, ~48k tokens |
-| 6:00 | 3 Poll | Hands up per line, say counts aloud, **note them** | Calibrates pace per module |
-| 10:00 | 4 Thesis | Slow down, read it | The loop around the model is the engineering |
-| 12:00 | 5 Map | One sentence per card | Use it → Open it → Build it → Connect it |
-| 15:00 | 6 Agent loop | Walk the 3-step loop | Every module is a different relationship with this loop |
-| 18:00 | 7 Module 01 | Teaser: "what's in Claude Code's ~27.5k first-request tokens?" | Spec, rules file, tests, review; when not to delegate |
-| 25:00 | 8 Module 02 | Teaser: same question twice, different answers | Sampling; hallucination is the same machinery |
-| 31:00 | 9 Module 03 | Teaser: shell access, what stops a bad delete? Take 2–3 answers | Context, controls, measurement, money |
-| 39:00 | 10 Module 04 | Teaser: agent buys something: whose card, who approves? | Identity and permission as engineering problems |
-| 45:00 | 11 Outputs | Quick | "Done" always comes with evidence |
-| 47:00 | 12 Logistics | Read filled-in details | Concept → live build → you build |
-| 50:00 | 13 Ground rules | Emphasise 1 and 3 | Use AI freely, own every line; no employer code |
-| 53:00 | 14 Setup | Optional: everyone runs `python --version` and `claude --version` / `codex --version` | Only "Now" rows are homework |
-| 57:00 | 15 War stories | Pairs 5 / write 2 / share 8; drop stories into module columns | Makes the syllabus personal |
-| 72:00 | 16 Homework | Explain item 02 (add a tool to the starter agent loop) | Function + schema + register it with the loop |
-| 77:00 | 17 Q&A | Read headline, open floor | Why it works, and when it won't |
-| 90:00 | | End | |
+| 0:00 | 1 Cover | Welcome, today's plan | No heavy code today |
+| 2:00 | 2 Poll | Hands up for highest true step; say counts aloud, note them | Step 5 is where it gets real → |
+| 6:00 | 3 Three stories | ~2 min each, one question to the room per story | "None of these needed a smarter model" |
+| 14:00 | 4 Thesis | Slow down | The gaps were around the model |
+| 16:00 | 5 Four parts | One sentence per card, point at the story tags | Every module answers a story |
+| 19:00 | 6 Module 01 | Walk the practice cards in pairs | Run the agent like a teammate you manage |
+| 27:00 | 7 Module 02 | Walk the diagram with "The cat sat on the …" | Hallucination = sampling something fluent and false |
+| 35:00 | 8 Module 03 (1/3) | Workflow vs agent vs orchestration | Use the least autonomy that does the job |
+| 41:00 | 9 Module 03 (2/3) | RAG diagram, the "I don't know" path | Fix for the invented policy |
+| 46:00 | 10 Module 03 (3/3) | Read the question on each card | Six questions before going live |
+| 52:00 | 11 Module 04 | Hub diagram; ask "whose card, who approves?" | Who does the agent act for? |
+| 58:00 | 12 Outputs | Quick | "Done" comes with evidence |
+| 60:00 | 13 Logistics | Slack, work after each lesson, slides + GitHub shared | |
+| 62:00 | 14 Setup | Only the "Now" rows before next session | |
+| 65:00 | 15 Q&A | Read headline, open floor | |
 
-**If running short (60 min):** cut slide 11, trim each module slide to 4 min, activity to 10 min
-(pairs 3 / write 1 / share 6).
-
-## Activity mapping cheat sheet (slide 15)
-
-| Story sounds like | Module |
-|---|---|
-| "Fixed" a test by changing the assertion; said done when it wasn't | 01 (specs, tests, review), 03 (evals) |
-| Invented an API / function / flag | 02 (sampling, hallucination) |
-| Looped, burned tokens, got slow | 03 (tracing, spend limits) |
-| Ran a command you didn't expect, touched files it shouldn't | 03 (permissions, sandboxing, approvals) |
-| Lost the plot in a long session, ignored an instruction | 01 (rules files, context), 03 (context, memory) |
-| Acted on someone's account, data or money | 04 (identity, delegated access) |
-
-Seed one of your own if the room is quiet.
+**If short on time:** shorten the stories to ~1 min each and skip slide 12.
 
 ## Likely questions
 
-- **Claude or OpenAI?** Both, plus OpenRouter for one key across providers. The ideas transfer.
+- **Claude or OpenAI?** Both, plus a gateway like OpenRouter; the ideas transfer.
 - **Need a GPU for Module 02?** No, the model is deliberately tiny.
-- **Is LangGraph required?** We build the loop by hand first, then see what LangGraph adds.
+- **Do we use frameworks?** Yes, but we build things by hand first so you know what a framework does for you.
 - **Can I use my work repo?** Only if your employer allows it; otherwise personal or open source.
-- **How is this different from just using Claude Code well?** Module 01 is that. Modules 02–04 are
-  what you need to build and ship your own agents, not just drive someone else's.
+- **Were those stories just bad luck?** No: each had a missing safeguard you'll build in this course.
 
 ## After class
 
-- [ ] Write down poll counts and the activity board (photo or doc) in this folder
-- [ ] Post the deck, [starter examples](../python-essentials/README.md),
-      [setup checklist](../python-essentials/SETUP.md), and homework in the course channel
+- [ ] Note the poll counts in this folder
+- [ ] Post deck, setup checklist and the first piece of work in Slack
