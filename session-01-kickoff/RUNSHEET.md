@@ -67,4 +67,5 @@ Seed one of your own if the room is quiet.
 ## After class
 
 - [ ] Write down poll counts and the activity board (photo or doc) in this folder
-- [ ] Post: deck link, starter code link, setup checklist, homework in the course channel
+- [ ] Post the deck, [starter examples](../python-essentials/README.md),
+      [setup checklist](../python-essentials/SETUP.md), and homework in the course channel

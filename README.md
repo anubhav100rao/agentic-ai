@@ -2,16 +2,17 @@
 
 - [Syllabus](syllabus.md)
 - [Session 01 kickoff run sheet](session-01-kickoff/RUNSHEET.md)
+- [Python essentials](python-essentials/README.md)
 - [X-ray demo](xray-demo/README.md) from the earlier class
 
 ## Python setup
 
-From the repository root, use `uv` to create the shared Python 3.13 virtual environment and install the demo dependencies.
+Follow the [setup checklist](python-essentials/SETUP.md) to install Python 3.13, Docker, and the starter libraries. It includes the steps to create and activate the shared `.venv`.
+
+For the X-ray demo, install its dependencies from the repository root with `.venv` active.
 
 ```sh
-uv venv --python 3.13 .venv
-uv pip install --python .venv/bin/python -r xray-demo/requirements.txt
-source .venv/bin/activate
+uv pip install -r xray-demo/requirements.txt
 ```
 
 For the X-ray demo, continue in `xray-demo/` and follow its setup instructions. Keep real credentials in local `.env` files and use placeholders in any `.env.example` files you share.

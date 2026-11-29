@@ -1,0 +1,9 @@
+# Model calls, .env settings, and tests
+openai
+python-dotenv
+pytest
+
+# Web APIs and API tests in Module 01
+fastapi
+uvicorn
+httpx
