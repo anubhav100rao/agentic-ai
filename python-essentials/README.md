@@ -8,6 +8,7 @@ Complete the [setup checklist](SETUP.md), activate the shared `.venv`, and run t
 | [`02_tools.py`](02_tools.py) | Decode JSON arguments and call a Python function by name. |
 | [`03_openai_call.py`](03_openai_call.py) | Send one prompt to the OpenAI Responses API and print the reply. |
 | [`04_agent_loop.py`](04_agent_loop.py) | Let the model request an `add` function, run it in Python, and send back the result. |
+| [`05_tiny_gpt.py`](05_tiny_gpt.py) | Train a small transformer to predict the next character, then generate text. |
 
 ## Run offline
 
@@ -30,3 +31,19 @@ python python-essentials/04_agent_loop.py
 The loop prints each tool call and its result before the final reply. Follow `history` to see what gets sent back to the model on the next turn. [OpenAI function calling guide](https://developers.openai.com/api/docs/guides/function-calling)
 
 **Try it.** Add a `multiply` function to the loop, describe its inputs in `TOOLS`, register it in `FUNCTIONS`, and change the prompt to use it.
+
+## Train a tiny GPT-style model
+
+With `.venv` active, install PyTorch for your platform. [PyTorch installation guide](https://docs.pytorch.org/get-started/)
+
+- On Apple silicon Macs, run `uv pip install torch`.
+- On Linux or Windows, run `uv pip install torch --index-url https://download.pytorch.org/whl/cpu` for the CPU build.
+
+Install NumPy for PyTorch’s NumPy support, then run the example.
+
+```sh
+uv pip install numpy
+python python-essentials/05_tiny_gpt.py
+```
+
+The script trains one transformer block from scratch on two lines of text. At each position, the model predicts the next character using the text it has seen so far. It runs on a CPU, prints the training loss, and samples a continuation of `the `.

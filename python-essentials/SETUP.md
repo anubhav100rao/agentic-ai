@@ -27,7 +27,7 @@ Please install Python 3.13, `uv`, and Docker with Compose. Then install the cour
    python -m pytest --version
    ```
 
-The starter libraries cover OpenAI calls, local `.env` settings, tests, and the FastAPI service in Module 01. The later modules will provide their own setup instructions for PyTorch, Hugging Face, LangGraph, PostgreSQL, MCP, and Stripe.
+The starter libraries cover OpenAI calls, local `.env` settings, tests, and the FastAPI service in Module 01. Install PyTorch when you reach the [tiny GPT exercise](README.md#train-a-tiny-gpt-style-model). The later modules will provide their own setup instructions for Hugging Face, LangGraph, PostgreSQL, MCP, and Stripe.
 
 ## Docker
 
