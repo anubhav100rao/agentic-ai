@@ -1,0 +1,5 @@
+mcp<2
+openai
+pytest
+arize-phoenix-otel
+openinference-instrumentation-openai
