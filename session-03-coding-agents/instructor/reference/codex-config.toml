@@ -1,0 +1,8 @@
+# Codex equivalent of the Claude Code settings. Codex reads AGENTS.md on its own.
+# Either pass flags:   codex --sandbox workspace-write --ask-for-approval on-request
+# or put this in ~/.codex/config.toml (check `codex --help` for your version's names):
+sandbox_mode = "workspace-write"     # may edit files in the repo, nothing outside it
+approval_policy = "on-request"       # asks before anything outside the sandbox
+
+[sandbox_workspace_write]
+network_access = false               # no curl/pip install from inside the agent
