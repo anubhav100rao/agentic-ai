@@ -1,0 +1,39 @@
+{
+  "products": [
+    {"sku": "MUG-001", "name": "Stoneware mug", "price": "14.00", "tags": ["kitchen"], "weight_g": 400},
+    {"sku": "TEA-010", "name": "Assam tea 250g", "price": "9.50", "tags": ["tea", "food"], "weight_g": 270, "tax_category": "food"},
+    {"sku": "TEA-011", "name": "Darjeeling tea 100g", "price": "12.00", "tags": ["tea", "food"], "weight_g": 120, "tax_category": "food"},
+    {"sku": "HON-020", "name": "Wildflower honey 350g", "price": "13.40", "tags": ["food"], "weight_g": 500, "tax_category": "food"},
+    {"sku": "INF-050", "name": "Tea infuser", "price": "7.25", "tags": ["kitchen", "tea"], "weight_g": 80},
+    {"sku": "KET-100", "name": "Gooseneck kettle", "price": "64.00", "tags": ["kitchen"], "weight_g": 1100},
+    {"sku": "CAN-700", "name": "Tea canister", "price": "11.00", "tags": ["kitchen"], "weight_g": 300},
+    {"sku": "BAG-200", "name": "Canvas tote", "price": "18.00", "tags": ["apparel"], "weight_g": 250},
+    {"sku": "TSH-300", "name": "Logo t-shirt", "price": "22.00", "tags": ["apparel"], "weight_g": 200},
+    {"sku": "BOOK-01", "name": "The Brewing Handbook (print)", "price": "28.00", "tags": ["books"], "weight_g": 600},
+    {"sku": "EBOOK-01", "name": "The Brewing Handbook (ebook)", "price": "15.00", "tags": ["books"], "digital": true, "tax_category": "digital"},
+    {"sku": "GIFT-10", "name": "E-gift card $10", "price": "10.00", "tags": ["giftcard"], "digital": true, "tax_category": "exempt"},
+    {"sku": "GIFT-25", "name": "E-gift card $25", "price": "25.00", "tags": ["giftcard"], "digital": true, "tax_category": "exempt"}
+  ],
+  "stock": {
+    "MUG-001": 40, "TEA-010": 120, "TEA-011": 60, "HON-020": 25, "INF-050": 6,
+    "KET-100": 5, "CAN-700": 30, "BAG-200": 50, "TSH-300": 45, "BOOK-01": 12
+  },
+  "customers": [
+    {"id": "c-001", "email": "asha@example.com", "name": "Asha", "region": "CA", "tier": "gold"},
+    {"id": "c-002", "email": "ben@example.com", "name": "Ben", "region": "NY", "tier": "standard"},
+    {"id": "c-003", "email": "chen@example.com", "name": "Chen", "region": "TX", "tier": "silver"},
+    {"id": "c-004", "email": "dana@example.com", "name": "Dana", "region": "EU-DE", "tier": "standard"}
+  ],
+  "promotions": [
+    {"id": "promo-tea15", "type": "percent_off_tag", "label": "15% off all tea", "tag": "tea", "pct": "15",
+     "starts_on": "2026-12-01", "ends_on": "2027-01-01"},
+    {"id": "promo-spend100", "type": "threshold", "label": "$10 off orders over $100", "min_subtotal": "100.00", "amount_off": "10.00",
+     "starts_on": "2026-11-01", "ends_on": "2027-02-01"}
+  ],
+  "coupons": [
+    {"code": "WELCOME10", "kind": "percent", "value": "10", "min_spend": "30.00", "valid_through": "2026-12-31", "once_per_customer": true},
+    {"code": "FLAT5", "kind": "fixed", "value": "5", "min_spend": "20.00", "valid_through": "2027-03-31"},
+    {"code": "VIP25", "kind": "percent", "value": "25", "min_spend": "80.00", "valid_through": "2026-12-31", "exclusive": true},
+    {"code": "AUTUMN20", "kind": "percent", "value": "20", "min_spend": "0.00", "valid_through": "2026-11-30"}
+  ]
+}

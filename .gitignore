@@ -59,3 +59,7 @@ dist/
 .DS_Store
 .idea/
 .vscode/
+
+# Instructor-only material (runbooks, prompts, answer keys, judges)
+**/RUNBOOK.md
+**/instructor/

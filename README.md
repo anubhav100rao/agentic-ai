@@ -1,6 +1,8 @@
 # Agentic AI course
 
 - [Syllabus](syllabus.md)
+- [Detailed curriculum](curriculum.md): 24 classes, simulations, assessment
+- [Class 3: working with coding agents](session-03-coding-agents/STUDENT.md)
 - [Session 01 kickoff run sheet](session-01-kickoff/RUNSHEET.md)
 - [Python essentials](python-essentials/README.md)
 - [X-ray demo](xray-demo/README.md) from the earlier class

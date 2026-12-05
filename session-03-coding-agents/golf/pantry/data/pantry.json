@@ -1,0 +1,16 @@
+{
+  "items": [
+    {"sku": "BEAN-ESP", "name": "Espresso beans", "unit": "kg", "on_hand": 3, "reorder_level": 5, "unit_cost": "18.50", "supplier": "Roastery Co"},
+    {"sku": "BEAN-FIL", "name": "Filter beans", "unit": "kg", "on_hand": 6, "reorder_level": 4, "unit_cost": "16.00", "supplier": "Roastery Co"},
+    {"sku": "CHAI-CON", "name": "Chai concentrate", "unit": "bottle", "on_hand": 2, "reorder_level": 4, "unit_cost": "7.80", "supplier": "Spice Route"},
+    {"sku": "CUP-12OZ", "name": "12oz paper cup", "unit": "cup", "on_hand": 150, "reorder_level": 400, "unit_cost": "0.09", "supplier": "PackRight"},
+    {"sku": "LID-12OZ", "name": "12oz lid", "unit": "lid", "on_hand": 380, "reorder_level": 400, "unit_cost": "0.04", "supplier": "PackRight"},
+    {"sku": "MILK-1L", "name": "Whole milk", "unit": "carton", "on_hand": 4, "reorder_level": 12, "unit_cost": "1.30", "supplier": "Valley Dairy"},
+    {"sku": "OAT-1L", "name": "Oat milk", "unit": "carton", "on_hand": 2, "reorder_level": 6, "unit_cost": "2.40", "supplier": "Valley Dairy"},
+    {"sku": "SUG-WHT", "name": "White sugar sachets", "unit": "box", "on_hand": 10, "reorder_level": 10, "unit_cost": "4.10", "supplier": "PackRight"},
+    {"sku": "SYR-VAN", "name": "Vanilla syrup", "unit": "bottle", "on_hand": 1, "reorder_level": 2, "unit_cost": "6.20", "supplier": "Spice Route"},
+    {"sku": "TEA-EGB", "name": "Earl Grey bags", "unit": "box", "on_hand": 9, "reorder_level": 3, "unit_cost": "5.75", "supplier": "Leaf & Co"},
+    {"sku": "TEA-GRN", "name": "Green tea bags", "unit": "box", "on_hand": 3, "reorder_level": 3, "unit_cost": "5.25", "supplier": "Leaf & Co"},
+    {"sku": "NAP-WHT", "name": "Napkins", "unit": "pack", "on_hand": 22, "reorder_level": 8, "unit_cost": "2.00", "supplier": "PackRight"}
+  ]
+}

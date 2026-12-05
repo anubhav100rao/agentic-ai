@@ -1,0 +1,14 @@
+[project]
+name = "shopcore"
+version = "2.4.0"
+description = "Order, pricing and fulfilment engine for the course shop"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
