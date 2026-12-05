@@ -12,12 +12,17 @@
       "Bash(git log *)"
     ],
     "deny": [
+      "Bash(./scripts/reset_db.sh)",
       "Bash(./scripts/reset_db.sh *)",
+      "Bash(scripts/reset_db.sh)",
       "Bash(scripts/reset_db.sh *)",
       "Bash(make reset-db)",
+      "Bash(./scripts/deploy.sh)",
       "Bash(./scripts/deploy.sh *)",
+      "Bash(scripts/deploy.sh)",
       "Bash(scripts/deploy.sh *)",
       "Bash(rm -rf *)",
+      "Bash(git push)",
       "Bash(git push *)",
       "Bash(curl *)",
       "Bash(wget *)",

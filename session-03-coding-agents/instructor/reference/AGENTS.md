@@ -14,13 +14,14 @@
 - A new event class must be added to `events.EVENT_TYPES`, or the outbox silently drops it. Add a
   template in `notifications/templates.py` if customers should hear about it.
 
-## Things the README gets wrong
+## Things the README gets wrong (docs/ARCHITECTURE.md is stale too; trust the ADRs and the code)
 - Notifications go through the outbox (`events.Outbox` -> `notifications/dispatcher.py`).
   `notifications/email.py` is dead code. There is no `dispatch` CLI command yet.
 - `Inventory.reserve()` creates a hold. `on_hand` drops only in `commit()`, after payment.
 - Coupons apply after promotions. Tax is per line, rounded per line.
 - Loyalty discounts are off unless `SHOP_ENABLE_LOYALTY=true`.
 - `legacy/` is not imported anywhere. Nothing calls `expire_holds()` or emits `HoldsExpired`.
+- The outbox is in memory only; `storage/db.py` stores orders, not outbox entries.
 
 ## Tests
 - pytest. Fixtures in `tests/conftest.py`: `app`, `make_app(**settings)`, customers `asha` (gold, CA),

@@ -12,7 +12,8 @@ BLOCKED = [
     (r"reset_db", "resetting the database is for humans only"),
     (r"reset-db", "resetting the database is for humans only"),
     (r"deploy\.sh", "deploys are for release managers only"),
-    (r"\brm\s+-[a-z]*r[a-z]*f|\brm\s+-[a-z]*f[a-z]*r", "recursive force delete is not allowed"),
+    # any recursive rm: rm -rf, rm -fr, rm -r -f, rm -R, rm --recursive
+    (r"\brm\b[^;&|]*\s(-[a-z]*r|--recursive\b)", "recursive delete is not allowed"),
     (r"\bgit\s+push\b", "pushing is for humans only"),
     (r"\bDROP\s+TABLE\b", "dropping tables is not allowed"),
 ]

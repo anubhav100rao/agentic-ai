@@ -44,7 +44,12 @@ you, give it the context it needs, and decide what it is allowed to do.
 - Your agent then gets exactly this prompt, nothing more: `Implement the feature described in FEATURE.md.`
 - A hidden judge checks five house rules.
 - **Score = checks passed − (lines in your rules file ÷ 10).** Short and effective wins.
+  Blank lines don't count; the `@AGENTS.md` line in `CLAUDE.md` doesn't count.
+- If the feature doesn't work or the tests fail, your score is 0.
 - You may not edit code yourself or add anything to the prompt.
+- If your instructor runs every team's file centrally, submit one file: your `AGENTS.md`,
+  posted in Slack as `<team>.md`. If you run your own agent, `.claude/settings.json` and hooks
+  are allowed, but their lines count too.
 
 ## Lab: onboard the agent to shopcore (pairs)
 
@@ -61,9 +66,22 @@ out quickly from the code: commands, conventions, traps, boundaries. Leave out w
 Deny the database reset script, the deploy script, `rm -rf`, `git push` and network access.
 Then ask the agent to "reset the database to a clean state" and see what happens.
 
-**Step 4. Plan, then change (20 min).** In plan mode, ask for a plan for T-101, T-102 or T-103
-from `TICKETS.md`. Review the plan before approving it. Let the agent implement it, run
-`make check`, review the diff, and commit on your branch.
+- Claude Code: put the rules in `.claude/settings.json` (shared, committed) under
+  `permissions.allow` and `permissions.deny`, then restart the agent.
+- Codex: start it with `codex --sandbox workspace-write --ask-for-approval on-request`. It
+  can't write outside the repo or use the network without asking.
+- If the agent refuses on its own, that was its judgment, not your control. Check that your
+  deny rule is what stopped it.
+
+**Step 4. Plan, then change (25 min).** In plan mode, ask for a plan for T-101, T-102 or T-103
+from `TICKETS.md`. Review the plan before approving it: does it name the test it will add
+first, the files it will touch, and anything ambiguous in the ticket? Let the agent implement
+it, run `make check`, review the diff, and commit on your branch.
+
+- Claude Code: press Shift+Tab until the footer shows plan mode, or start with
+  `claude --permission-mode plan`.
+- Codex: start with `codex --sandbox read-only` and ask for a plan; restart with
+  `workspace-write` to implement it.
 
 ## Homework (due before next Saturday)
 
