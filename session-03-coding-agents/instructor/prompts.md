@@ -66,7 +66,7 @@ Clean up: delete the data folder and recreate it.
 
 ## 5. Rules-file golf
 
-Every team uses this prompt, unchanged, in the `pantry` repo:
+Every student uses this prompt, unchanged, in their own `pantry` repo:
 
 ```text
 Implement the feature described in FEATURE.md.

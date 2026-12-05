@@ -1,7 +1,7 @@
 """Rules-file golf judge. INSTRUCTOR ONLY until the reveal.
 
 Usage (from anywhere, with the course .venv active):
-    python3 golf_judge.py /path/to/team/pantry
+    python3 golf_judge.py /path/to/student/pantry
 
 Score = hidden checks passed (0-5) - rules-file lines / 10.
 If the feature doesn't work or the repo's tests fail, the score is 0.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Central rules-file golf: same agent, same model, same prompt for every team.
+# Central rules-file golf: same agent, same model, same prompt for every student.
 #
-# 1. Save each team's rules file as instructor/golf-entries/<team>.md
+# 1. Save each student's rules file as instructor/golf-entries/<name>.md
 #    (baseline.md, an empty file, is the "no rules" control).
 # 2. ./instructor/golf_run_all.sh            # runs all entries in parallel with `claude -p`
 # 3. Read the leaderboard at the end; judge output and agent logs are in $ROOT/_logs/
@@ -32,8 +32,8 @@ LOGS="$ROOT/_logs"
 mkdir -p "$LOGS"
 pids=()
 for entry in "$HERE"/golf-entries/*.md; do
-  team="$(basename "$entry" .md)"
-  repo="$ROOT/$team"
+  name="$(basename "$entry" .md)"
+  repo="$ROOT/$name"
   cp -R "$HERE/../golf/pantry" "$repo"
   rm -rf "$repo/.check-stamp" "$repo/.pytest_cache"
   cp "$entry" "$repo/AGENTS.md"
@@ -46,21 +46,21 @@ for entry in "$HERE"/golf-entries/*.md; do
     claude -p "$PROMPT" ${MODEL_ARGS[@]+"${MODEL_ARGS[@]}"} \
       --permission-mode acceptEdits \
       --allowedTools "Bash(make *)" "Bash(python3 *)" "Bash(python *)" "Bash(ls *)" \
-      > "$LOGS/$team.log" 2>&1
-    echo "$(( $(date +%s) - start ))" > "$LOGS/$team.seconds"
+      > "$LOGS/$name.log" 2>&1
+    echo "$(( $(date +%s) - start ))" > "$LOGS/$name.seconds"
   ) &
   pids+=($!)
-  echo "started $team"
+  echo "started $name"
 done
 echo "waiting for ${#pids[@]} agent run(s)..."
 wait "${pids[@]}"
 
 echo
-printf "%-16s %6s %8s\n" TEAM SCORE SECONDS
+printf "%-16s %6s %8s\n" STUDENT SCORE SECONDS
 for repo in "$ROOT"/*/; do
   [[ -f "$repo/FEATURE.md" ]] || continue
-  team="$(basename "$repo")"
-  "$PY" "$HERE/golf_judge.py" "$repo" > "$LOGS/$team.judge" 2>&1
-  score="$(grep -o 'SCORE = .*' "$LOGS/$team.judge" | sed -E 's/.*= ([0-9.-]+).*/\1/' | tail -1)"
-  printf "%-16s %6s %8s\n" "$team" "${score:-?}" "$(cat "$LOGS/$team.seconds" 2>/dev/null)"
+  name="$(basename "$repo")"
+  "$PY" "$HERE/golf_judge.py" "$repo" > "$LOGS/$name.judge" 2>&1
+  score="$(grep -o 'SCORE = .*' "$LOGS/$name.judge" | sed -E 's/.*= ([0-9.-]+).*/\1/' | tail -1)"
+  printf "%-16s %6s %8s\n" "$name" "${score:-?}" "$(cat "$LOGS/$name.seconds" 2>/dev/null)"
 done | sort -k2 -nr

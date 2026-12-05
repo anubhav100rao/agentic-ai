@@ -39,21 +39,22 @@ you, give it the context it needs, and decide what it is allowed to do.
 
 ## Rules-file golf
 
-- Your team writes a rules file (`AGENTS.md`; for Claude Code, also a `CLAUDE.md` containing
-  just `@AGENTS.md`). You have 8 minutes.
+- Everyone plays on their own, in `~/accio-labs/class03/pantry`.
+- Write a rules file (`AGENTS.md`; for Claude Code, also a `CLAUDE.md` containing just
+  `@AGENTS.md`). You have 8 minutes.
 - Your agent then gets exactly this prompt, nothing more: `Implement the feature described in FEATURE.md.`
 - A hidden judge checks five house rules.
 - **Score = checks passed − (lines in your rules file ÷ 10).** Short and effective wins.
   Blank lines don't count; the `@AGENTS.md` line in `CLAUDE.md` doesn't count.
 - If the feature doesn't work or the tests fail, your score is 0.
 - You may not edit code yourself or add anything to the prompt.
-- If your instructor runs every team's file centrally, submit one file: your `AGENTS.md`,
-  posted in Slack as `<team>.md`. If you run your own agent, `.claude/settings.json` and hooks
-  are allowed, but their lines count too.
+- You normally run your own agent; `.claude/settings.json` and hooks are allowed, but their
+  lines count too. If your instructor runs everyone's file centrally instead, submit one file:
+  your `AGENTS.md`, posted in Slack as `<your-name>.md`.
 
-## Lab: onboard the agent to shopcore (pairs)
+## Lab: onboard the agent to shopcore (on your own)
 
-Work on a branch: `git switch -c lab/<your-names>`.
+Work on a branch: `git switch -c lab/<your-name>`.
 
 **Step 1. Ask, then verify (10 min).** Ask the agent to explain how an order flows through
 shopcore. Check each claim against the code. Write down every claim that is wrong or

@@ -164,7 +164,7 @@ Individual classes below shift these blocks when a simulation or lab needs more 
 
 **Demo:** the same task given to an agent in a repository with and without a rules file. Compare the two diffs side by side: test command, style, files touched.
 
-**Simulation: Rules-file golf (30 min).** Teams get a small repository with five hidden house-style checks (uses `pytest`, no `print` in library code, type hints on public functions, uses the project's logger, runs `make check` before finishing). Each team writes an `AGENTS.md`, then runs the same feature request through the agent. Score = checks passed − (lines in the rules file ÷ 10). Debrief: what a rules file should say (commands, conventions, boundaries) and what it should not (essays).
+**Simulation: Rules-file golf (30 min).** Each student gets a small repository with five hidden house-style checks (uses `pytest`, no `print` in library code, type hints on public functions, uses the project's logger, runs `make check` before finishing). Each student writes an `AGENTS.md`, then runs the same feature request through the agent. Score = checks passed − (lines in the rules file ÷ 10). Debrief: what a rules file should say (commands, conventions, boundaries) and what it should not (essays).
 
 **Lab:** onboard an agent to an unfamiliar repository: `shopcore`, the shop's order and pricing engine, with stale docs planted on purpose (materials in `session-03-coding-agents/`).
 1. Ask the agent to explain the architecture. Verify each claim by reading code. Log at least one wrong or unsupported claim.
