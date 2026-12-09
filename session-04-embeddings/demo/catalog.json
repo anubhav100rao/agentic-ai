@@ -1,42 +1,282 @@
 [
-  {"sku": "TEA-010", "name": "Assam breakfast tea 250g", "category": "tea", "price": 9.50, "description": "Strong, malty black tea with plenty of caffeine. Takes milk well; a classic wake-up cup."},
-  {"sku": "TEA-011", "name": "Darjeeling first flush 100g", "category": "tea", "price": 12.00, "description": "Light, floral black tea from the Himalayan foothills. Best drunk without milk."},
-  {"sku": "TEA-012", "name": "Masala chai blend 200g", "category": "tea", "price": 8.75, "description": "Black tea with cardamom, cinnamon, clove and dried ginger. Simmer with milk and sugar."},
-  {"sku": "TEA-013", "name": "Rooibos 150g", "category": "tea", "price": 7.90, "description": "Naturally caffeine-free red bush from South Africa. Sweet and nutty; good before bed."},
-  {"sku": "TEA-014", "name": "Chamomile flowers 50g", "category": "tea", "price": 6.50, "description": "Whole chamomile blossoms for a calming evening infusion."},
-  {"sku": "TEA-015", "name": "Sencha green tea 100g", "category": "tea", "price": 11.00, "description": "Grassy Japanese green tea. Brew at 75°C for two minutes."},
-  {"sku": "TEA-016", "name": "Lemon and ginger herbal, 20 bags", "category": "tea", "price": 4.50, "description": "Zesty ginger root and lemon peel. No tea leaves and no caffeine."},
-  {"sku": "TEA-017", "name": "Earl Grey 100g", "category": "tea", "price": 8.00, "description": "Black tea scented with bergamot oil. Citrusy and fragrant."},
-  {"sku": "TEA-018", "name": "Ceremonial matcha 30g", "category": "tea", "price": 24.00, "description": "Stone-ground green tea powder. Whisk it, don't steep it. High in caffeine."},
-  {"sku": "COF-030", "name": "Espresso beans 1kg", "category": "coffee", "price": 28.00, "description": "Dark roast with chocolate and caramel notes. For espresso machines and moka pots."},
-  {"sku": "COF-031", "name": "Ethiopia single origin 250g", "category": "coffee", "price": 13.50, "description": "Light roast with blueberry and jasmine notes. Best as pour-over."},
-  {"sku": "COF-032", "name": "Decaf Colombia 250g", "category": "coffee", "price": 12.50, "description": "Swiss Water decaffeinated beans. All the flavour, 99.9% caffeine-free."},
-  {"sku": "COF-033", "name": "Cold brew coffee bags, pack of 10", "category": "coffee", "price": 9.00, "description": "Steep one bag in a jug of cold water overnight in the fridge."},
-  {"sku": "COF-034", "name": "Instant coffee granules 100g", "category": "coffee", "price": 5.50, "description": "Freeze-dried granules. Just add hot water."},
-  {"sku": "MUG-001", "name": "Stoneware mug 350ml", "category": "drinkware", "price": 14.00, "description": "Hand-glazed and dishwasher safe. Not suitable for the microwave."},
-  {"sku": "MUG-002", "name": "Double-walled glass cup 250ml", "category": "drinkware", "price": 16.00, "description": "The outside stays cool to the touch while your drink stays warm."},
-  {"sku": "CUP-040", "name": "Insulated travel tumbler 450ml", "category": "drinkware", "price": 22.00, "description": "Vacuum-sealed stainless steel with a leak-proof lid. Drinks stay steaming for six hours and chilled for twelve. Fits car cup holders."},
-  {"sku": "FLK-041", "name": "Vacuum flask 1L", "category": "drinkware", "price": 26.00, "description": "Steel thermos for long walks and picnics. Still steaming at the end of a day out."},
-  {"sku": "KET-050", "name": "Gooseneck electric kettle 1L", "category": "brewing", "price": 59.00, "description": "Variable temperature from 40 to 100°C, with a slow-pour spout for pour-over and green tea."},
-  {"sku": "BRW-051", "name": "Glass teapot with infuser 800ml", "category": "brewing", "price": 21.00, "description": "Heat-resistant borosilicate glass with a removable steel basket for loose leaves."},
-  {"sku": "BRW-052", "name": "Tea infuser ball", "category": "brewing", "price": 4.00, "description": "Fine stainless steel mesh with a chain. Brews loose leaves in a single cup."},
-  {"sku": "BRW-053", "name": "Pour-over dripper with 100 filters", "category": "brewing", "price": 18.00, "description": "Ceramic cone dripper and paper filters for a clean, bright cup."},
-  {"sku": "BRW-054", "name": "Moka pot, 6 cups", "category": "brewing", "price": 32.00, "description": "Classic aluminium stovetop espresso maker."},
-  {"sku": "BRW-055", "name": "Hand coffee grinder", "category": "brewing", "price": 39.00, "description": "Ceramic burrs and 18 grind settings, from espresso-fine to French-press coarse."},
-  {"sku": "BRW-056", "name": "Bamboo matcha whisk", "category": "brewing", "price": 12.00, "description": "Hand-carved chasen with 100 prongs for a smooth, frothy bowl."},
-  {"sku": "FOD-060", "name": "Wildflower honey 350g", "category": "food", "price": 13.40, "description": "Raw, unfiltered honey from local hives."},
-  {"sku": "FOD-061", "name": "Butter shortbread tin 300g", "category": "food", "price": 9.90, "description": "Crumbly Scottish biscuits. Contains wheat, milk and butter."},
-  {"sku": "FOD-062", "name": "Almond biscuits 200g", "category": "food", "price": 7.20, "description": "Made without wheat or gluten. Contains almonds."},
-  {"sku": "FOD-063", "name": "Dark chocolate thins 70%", "category": "food", "price": 6.80, "description": "Snappy, bittersweet squares. A good partner for strong coffee."},
-  {"sku": "FOD-064", "name": "Raw cane sugar cubes 500g", "category": "food", "price": 3.90, "description": "Golden, lightly caramel sugar in neat cubes."},
-  {"sku": "ACC-070", "name": "Waxed canvas tote", "category": "accessories", "price": 34.00, "description": "Waxed canvas that keeps the rain out, with an inner pocket for a flask."},
-  {"sku": "ACC-071", "name": "Jute shopping bag", "category": "accessories", "price": 6.00, "description": "Sturdy natural jute. Not waterproof, so keep it out of the rain."},
-  {"sku": "ACC-072", "name": "Wool picnic blanket", "category": "accessories", "price": 45.00, "description": "Soft wool on top with a waterproof backing for damp grass."},
-  {"sku": "ACC-073", "name": "Cotton tea towels, set of 3", "category": "accessories", "price": 12.00, "description": "Woven cotton in three stripe colours."},
-  {"sku": "ACC-074", "name": "Airtight tea caddy", "category": "accessories", "price": 15.00, "description": "Tin with a tight inner lid that keeps leaves fresh and away from light and moisture."},
-  {"sku": "GFT-080", "name": "Tea lover's gift box", "category": "gifts", "price": 45.00, "description": "Four of our best-selling loose teas, an infuser and a card. Arrives wrapped and ready to give."},
-  {"sku": "GFT-081", "name": "Coffee discovery set", "category": "gifts", "price": 36.00, "description": "Three 100g bags of single-origin beans with tasting notes."},
-  {"sku": "GFT-082", "name": "Gift card", "category": "gifts", "price": 10.00, "description": "Choose any amount from 10 to 100. Delivered by email and never expires."},
-  {"sku": "MER-090", "name": "Barista apron", "category": "accessories", "price": 29.00, "description": "Heavy cotton with leather straps and a pocket for a thermometer."},
-  {"sku": "MER-091", "name": "Enamel pin, teapot", "category": "gifts", "price": 5.00, "description": "A tiny gold-edged teapot for your jacket or bag."}
+	{
+		"sku": "TEA-010",
+		"name": "Assam breakfast tea 250g",
+		"category": "tea",
+		"price": 9.5,
+		"description": "Strong, malty black tea with plenty of caffeine. Takes milk well; a classic wake-up cup."
+	},
+	{
+		"sku": "TEA-011",
+		"name": "Darjeeling first flush 100g",
+		"category": "tea",
+		"price": 12.0,
+		"description": "Light, floral black tea from the Himalayan foothills. Best drunk without milk."
+	},
+	{
+		"sku": "TEA-012",
+		"name": "Masala chai blend 200g",
+		"category": "tea",
+		"price": 8.75,
+		"description": "Black tea with cardamom, cinnamon, clove and dried ginger. Simmer with milk and sugar."
+	},
+	{
+		"sku": "TEA-013",
+		"name": "Rooibos 150g",
+		"category": "tea",
+		"price": 7.9,
+		"description": "Naturally caffeine-free red bush from South Africa. Sweet and nutty; good before bed."
+	},
+	{
+		"sku": "TEA-014",
+		"name": "Chamomile flowers 50g",
+		"category": "tea",
+		"price": 6.5,
+		"description": "Whole chamomile blossoms for a calming evening infusion."
+	},
+	{
+		"sku": "TEA-015",
+		"name": "Sencha green tea 100g",
+		"category": "tea",
+		"price": 11.0,
+		"description": "Grassy Japanese green tea. Brew at 75°C for two minutes."
+	},
+	{
+		"sku": "TEA-016",
+		"name": "Lemon and ginger herbal, 20 bags",
+		"category": "tea",
+		"price": 4.5,
+		"description": "Zesty ginger root and lemon peel. No tea leaves and no caffeine."
+	},
+	{
+		"sku": "TEA-017",
+		"name": "Earl Grey 100g",
+		"category": "tea",
+		"price": 8.0,
+		"description": "Black tea scented with bergamot oil. Citrusy and fragrant."
+	},
+	{
+		"sku": "TEA-018",
+		"name": "Ceremonial matcha 30g",
+		"category": "tea",
+		"price": 24.0,
+		"description": "Stone-ground green tea powder. Whisk it, don't steep it. High in caffeine."
+	},
+	{
+		"sku": "COF-030",
+		"name": "Espresso beans 1kg",
+		"category": "coffee",
+		"price": 28.0,
+		"description": "Dark roast with chocolate and caramel notes. For espresso machines and moka pots."
+	},
+	{
+		"sku": "COF-031",
+		"name": "Ethiopia single origin 250g",
+		"category": "coffee",
+		"price": 13.5,
+		"description": "Light roast with blueberry and jasmine notes. Best as pour-over."
+	},
+	{
+		"sku": "COF-032",
+		"name": "Decaf Colombia 250g",
+		"category": "coffee",
+		"price": 12.5,
+		"description": "Swiss Water decaffeinated beans. All the flavour, 99.9% caffeine-free."
+	},
+	{
+		"sku": "COF-033",
+		"name": "Cold brew coffee bags, pack of 10",
+		"category": "coffee",
+		"price": 9.0,
+		"description": "Steep one bag in a jug of cold water overnight in the fridge."
+	},
+	{
+		"sku": "COF-034",
+		"name": "Instant coffee granules 100g",
+		"category": "coffee",
+		"price": 5.5,
+		"description": "Freeze-dried granules. Just add hot water."
+	},
+	{
+		"sku": "MUG-001",
+		"name": "Stoneware mug 350ml",
+		"category": "drinkware",
+		"price": 14.0,
+		"description": "Hand-glazed and dishwasher safe. Not suitable for the microwave."
+	},
+	{
+		"sku": "MUG-002",
+		"name": "Double-walled glass cup 250ml",
+		"category": "drinkware",
+		"price": 16.0,
+		"description": "The outside stays cool to the touch while your drink stays warm."
+	},
+	{
+		"sku": "CUP-040",
+		"name": "Insulated travel tumbler 450ml",
+		"category": "drinkware",
+		"price": 22.0,
+		"description": "Vacuum-sealed stainless steel with a leak-proof lid. Drinks stay steaming for six hours and chilled for twelve. Fits car cup holders."
+	},
+	{
+		"sku": "FLK-041",
+		"name": "Vacuum flask 1L",
+		"category": "drinkware",
+		"price": 26.0,
+		"description": "Steel thermos for long walks and picnics. Still steaming at the end of a day out."
+	},
+	{
+		"sku": "KET-050",
+		"name": "Gooseneck electric kettle 1L",
+		"category": "brewing",
+		"price": 59.0,
+		"description": "Variable temperature from 40 to 100°C, with a slow-pour spout for pour-over and green tea."
+	},
+	{
+		"sku": "BRW-051",
+		"name": "Glass teapot with infuser 800ml",
+		"category": "brewing",
+		"price": 21.0,
+		"description": "Heat-resistant borosilicate glass with a removable steel basket for loose leaves."
+	},
+	{
+		"sku": "BRW-052",
+		"name": "Tea infuser ball",
+		"category": "brewing",
+		"price": 4.0,
+		"description": "Fine stainless steel mesh with a chain. Brews loose leaves in a single cup."
+	},
+	{
+		"sku": "BRW-053",
+		"name": "Pour-over dripper with 100 filters",
+		"category": "brewing",
+		"price": 18.0,
+		"description": "Ceramic cone dripper and paper filters for a clean, bright cup."
+	},
+	{
+		"sku": "BRW-054",
+		"name": "Moka pot, 6 cups",
+		"category": "brewing",
+		"price": 32.0,
+		"description": "Classic aluminium stovetop espresso maker."
+	},
+	{
+		"sku": "BRW-055",
+		"name": "Hand coffee grinder",
+		"category": "brewing",
+		"price": 39.0,
+		"description": "Ceramic burrs and 18 grind settings, from espresso-fine to French-press coarse."
+	},
+	{
+		"sku": "BRW-056",
+		"name": "Bamboo matcha whisk",
+		"category": "brewing",
+		"price": 12.0,
+		"description": "Hand-carved chasen with 100 prongs for a smooth, frothy bowl."
+	},
+	{
+		"sku": "FOD-060",
+		"name": "Wildflower honey 350g",
+		"category": "food",
+		"price": 13.4,
+		"description": "Raw, unfiltered honey from local hives."
+	},
+	{
+		"sku": "FOD-061",
+		"name": "Butter shortbread tin 300g",
+		"category": "food",
+		"price": 9.9,
+		"description": "Crumbly Scottish biscuits. Contains wheat, milk and butter."
+	},
+	{
+		"sku": "FOD-062",
+		"name": "Almond biscuits 200g",
+		"category": "food",
+		"price": 7.2,
+		"description": "Made without wheat or gluten. Contains almonds."
+	},
+	{
+		"sku": "FOD-063",
+		"name": "Dark chocolate thins 70%",
+		"category": "food",
+		"price": 6.8,
+		"description": "Snappy, bittersweet squares. A good partner for strong coffee."
+	},
+	{
+		"sku": "FOD-064",
+		"name": "Raw cane sugar cubes 500g",
+		"category": "food",
+		"price": 3.9,
+		"description": "Golden, lightly caramel sugar in neat cubes."
+	},
+	{
+		"sku": "ACC-070",
+		"name": "Waxed canvas tote",
+		"category": "accessories",
+		"price": 34.0,
+		"description": "Waxed canvas that keeps the rain out, with an inner pocket for a flask."
+	},
+	{
+		"sku": "ACC-071",
+		"name": "Jute shopping bag",
+		"category": "accessories",
+		"price": 6.0,
+		"description": "Sturdy natural jute. Not waterproof, so keep it out of the rain."
+	},
+	{
+		"sku": "ACC-072",
+		"name": "Wool picnic blanket",
+		"category": "accessories",
+		"price": 45.0,
+		"description": "Soft wool on top with a waterproof backing for damp grass."
+	},
+	{
+		"sku": "ACC-073",
+		"name": "Cotton tea towels, set of 3",
+		"category": "accessories",
+		"price": 12.0,
+		"description": "Woven cotton in three stripe colours."
+	},
+	{
+		"sku": "ACC-074",
+		"name": "Airtight tea caddy",
+		"category": "accessories",
+		"price": 15.0,
+		"description": "Tin with a tight inner lid that keeps leaves fresh and away from light and moisture."
+	},
+	{
+		"sku": "GFT-080",
+		"name": "Tea lover's gift box",
+		"category": "gifts",
+		"price": 45.0,
+		"description": "Four of our best-selling loose teas, an infuser and a card. Arrives wrapped and ready to give."
+	},
+	{
+		"sku": "GFT-081",
+		"name": "Coffee discovery set",
+		"category": "gifts",
+		"price": 36.0,
+		"description": "Three 100g bags of single-origin beans with tasting notes."
+	},
+	{
+		"sku": "GFT-082",
+		"name": "Gift card",
+		"category": "gifts",
+		"price": 10.0,
+		"description": "Choose any amount from 10 to 100. Delivered by email and never expires."
+	},
+	{
+		"sku": "MER-090",
+		"name": "Barista apron",
+		"category": "accessories",
+		"price": 29.0,
+		"description": "Heavy cotton with leather straps and a pocket for a thermometer."
+	},
+	{
+		"sku": "MER-091",
+		"name": "Enamel pin, teapot",
+		"category": "gifts",
+		"price": 5.0,
+		"description": "A tiny gold-edged teapot for your jacket or bag."
+	}
 ]
