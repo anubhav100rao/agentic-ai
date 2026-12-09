@@ -10,42 +10,36 @@ model) and Classes 14–15 (building retrieval for ShopDesk).
 
 ## The ideas, in one page
 
-1. **Keyword search** matches words. It's exact, fast and explainable, and it fails whenever the
-   customer and the catalogue use different words (the vocabulary problem). BM25 ranks results
-   by how often a word appears, how rare it is, and how long the document is. Because it sees
-   only a bag of words, it also misses meanings of the same word ("bag" for a laptop vs a tea
-   bag), negation ("without caffeine" finds caffeinated tea), word order, misspellings and
-   number ranges, and returns nothing when no word overlaps. The classic patches (synonym lists,
-   stemming, spelling correction, phrase search, learning to rank) each fix one case and bring a
-   new problem. BM25 is **not** obsolete: it's still the best tool for exact IDs, names and rare
-   words, it's explainable and cheap, and it's one half of most production search systems.
+1. **Keyword search** matches words. BM25 uses term frequency, rarity across documents and
+   length normalization. The demo's plain BM25 setup can miss synonyms, negation, word order
+   and misspellings. A search engine can add synonyms, phrase queries and fuzzy matching.
+   Use an exact field lookup for known IDs and BM25 as a baseline for matching names or rare terms.
 2. **A vector** is a list of numbers: a point, or an arrow from zero. One number on its own means
    little; what matters is how vectors compare. Six operations do almost all the work: add, scale,
    length, dot product, normalise and average. Stored, each number is 4 bytes, so a 768-number
-   vector is 3 KB, and a catalogue is a matrix with one row per product. Brute-force search is one
-   matrix multiplication (a dot product per product) and a sort.
+   vector is about 3 KB of raw float32 data. The catalogue is a matrix with one row per product.
+   Exact search uses a matrix–vector multiply to score every product, then keeps the top results.
 3. **An embedding** is a vector (our demo model uses 768 numbers) that places a text in a space
    where similar meanings sit close together. Nobody designs the dimensions; a model learns them.
-4. **Similarity** is measured by the angle between two vectors (cosine similarity). Our model's
-   vectors have length 1, so dot product and cosine are the same number and distance ranks the
-   same way. Scores are relative: unrelated texts rarely score near 0 (0.1–0.3 in our model), so
-   never hard-code a threshold without measuring.
-5. **Embedding models are trained contrastively:** pull matching pairs (question and answer) together,
-   push everything else apart. They only learn distinctions their training forces them to make,
-   which is why "cancel" and "don't cancel" score 0.80.
-6. **Bi-encoders** (embedding models) are fast and run ahead of time; **cross-encoders** (rerankers)
-   read query and document together and are more accurate. Production search uses both: retrieve
-   100, rerank to 5.
-7. **Vector indexes** (HNSW, IVF, quantization) trade a little accuracy (recall) for a lot of speed.
-   A vector database is an index plus metadata, filtering and operations.
-8. **Semantic search fails on** negation, numbers, exact identifiers, rare words, and questions
-   with no good answer (it always returns *something*). Fixes: metadata filters, hybrid search,
-   rerankers, query rewriting, thresholds.
-9. **Measure, don't eyeball.** In our demo, plain hybrid search (equal say for both lists) scored
-   slightly *below* semantic alone on 20 labelled queries. A hybrid that sends product IDs to BM25
-   and everything else to semantic search beat both (recall@5 0.95, MRR 0.93), and BM25 alone put a
-   right answer first on 11 of the 20. Each method wins somewhere; which mix is best depends on your
-   queries, and you only find out by measuring.
+4. **Cosine similarity** measures alignment between two vectors. With unit vectors, higher dot
+   product and cosine and lower Euclidean distance give the same exact ranking. Calibrate score
+   thresholds on labelled examples from your own task.
+5. **Contrastive training** pulls matching pairs together and pushes selected non-matches apart.
+   Hard negatives are plausible wrong matches that help teach finer distinctions. Our demo's
+   opposite cancellation intents score 0.80.
+6. **Bi-encoders** embed query and document separately, so you can precompute catalogue vectors.
+   A **cross-encoder** reads a query and candidate together. You can use one to rerank a shortlist
+   and test whether it improves relevance.
+7. **Approximate indexes** such as HNSW and IVF reduce the number of candidates scanned.
+   Quantization reduces the bits used to represent vectors. ANN recall compares with the exact
+   nearest neighbours. Relevance recall compares with human labels.
+8. **Match the fix to the failure.** Use metadata filters for price, stock and verified
+   restrictions. Test a reranker when a relevant result appears too low. Route policy questions
+   to the support index and allow the system to abstain when no suitable result exists.
+9. **Compare on labelled queries.** Equal-weight fusion scored below semantic search on the
+   demo's 20 queries. Sending SKU-shaped queries to BM25 raised MRR from 0.88 to 0.93 and tied
+   semantic recall@5 at 0.95. Those same queries informed the rule and weights. Use a separate
+   set to confirm the result.
 
 ## Words you'll hear today
 
@@ -55,7 +49,7 @@ model) and Classes 14–15 (building retrieval for ShopDesk).
 | BM25 | The standard keyword-ranking formula |
 | Vector | An ordered list of numbers; a point, or an arrow from zero |
 | Length (norm) | How long the arrow is: the square root of the sum of the squares |
-| Dot product | Multiply matching numbers and add; large when two vectors point the same way |
+| Dot product | Multiply matching numbers and add. The score depends on alignment and length. |
 | Normalise | Divide a vector by its length so the length becomes 1 |
 | float32 | The usual way to store one number: 4 bytes, so 768 numbers take 3 KB |
 | Embedding | A vector representing a text's meaning |
@@ -66,7 +60,7 @@ model) and Classes 14–15 (building retrieval for ShopDesk).
 | Matryoshka embedding | A vector whose first numbers carry the most meaning, so it can be cut short |
 | ANN, HNSW, IVF | Approximate nearest-neighbour search; a graph index; a cluster index |
 | Recall@k | Of the relevant items, the share found in the top *k* |
-| MRR | Mean reciprocal rank: 1 ÷ the rank of the first relevant result, averaged |
+| MRR | Mean reciprocal rank. The demo averages 1 ÷ the first relevant rank in the top five, or 0 for a miss. |
 | Hybrid search, RRF | Combining keyword and semantic results; reciprocal rank fusion |
 
 ## Homework (due before Class 5, Saturday)
@@ -88,9 +82,12 @@ Find three queries:
 2. one where semantic clearly wins;
 3. one where both fail.
 
-For each, explain *why* in two or three sentences using today's ideas. Then add all three to
-`GOLDEN` in `demo.py` with the SKUs you consider relevant, run `python demo.py eval` again, and
-report how recall@5 changed for each method. Post your write-up in Slack.
+For each, explain why in two or three sentences. Add cases with at least one relevant SKU to
+`GOLDEN` in `demo.py` and compare all methods on the same fixed set using `python demo.py eval`.
+Report the per-query outcomes and recall@5 for each method. For any query with no eligible
+product, record separately whether the system returned an irrelevant result, abstained or
+routed to the right source. Keep queries with empty labels out of `GOLDEN` because the evaluator
+divides by the number of relevant items. Post your write-up in Slack.
 
 ### 2. Spec and failing tests for your Module 01 deliverable
 
