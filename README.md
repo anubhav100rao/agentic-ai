@@ -3,6 +3,7 @@
 - [Syllabus](syllabus.md)
 - [Detailed curriculum](curriculum.md): 24 classes, simulations, assessment
 - [Class 3: working with coding agents](session-03-coding-agents/STUDENT.md)
+- [Class 4: embeddings and semantic search](session-04-embeddings/STUDENT.md) ([run sheet](session-04-embeddings/RUNSHEET.md), [demo](session-04-embeddings/demo/README.md))
 - [Session 01 kickoff run sheet](session-01-kickoff/RUNSHEET.md)
 - [Python essentials](python-essentials/README.md)
 - [X-ray demo](xray-demo/README.md) from the earlier class

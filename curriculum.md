@@ -11,9 +11,9 @@ This document expands the [syllabus](syllabus.md) into a class-by-class plan: wh
 | Weekend | Saturday | Sunday | Module | Due that weekend |
 |---|---|---|---|---|
 | 1 | C1 Kickoff, setup, first API call | C2 The agent loop, X-rayed | Orientation | Setup check |
-| 2 | C3 Working with coding agents: context and control | C4 Spec first: specs, acceptance criteria, tests | 01 Engineer with AI | |
+| 2 | C3 Working with coding agents: context and control | C4 Embeddings and semantic search (theory) | 01 Engineer with AI | |
 | 3 | C5 Reviewing agent work, choosing models, when not to delegate | C6 An AI-powered service with FastAPI | 01 Engineer with AI | |
-| 4 | C7 Tokens and embeddings | C8 Attention and the transformer block | 02 Understand the model | **Module 01 deliverable** (Sat) |
+| 4 | C7 Tokens, and embeddings from the inside | C8 Attention and the transformer block | 02 Understand the model | **Module 01 deliverable** (Sat) |
 | 5 | C9 Pre-training: watching a model learn | C10 Fine-tuning, preference tuning and hallucination | 02 Understand the model | |
 | 6 | C11 Tool use from scratch, across providers | C12 Workflows vs agents, and LangGraph | 03 Build the agent | **Module 02 deliverable** (Sat) |
 | 7 | C13 Context engineering and memory | C14 RAG I: retrieval that works | 03 Build the agent | **Capstone proposal** (Sat) |
@@ -65,7 +65,7 @@ A support and operations agent for a small online shop. It extends the `shop/` p
 
 | Stage | Class | What ShopDesk becomes |
 |---|---|---|
-| v0 | C4–C6 | The shop gets a new feature built spec-first with a coding agent, then a FastAPI service with a streaming `/ask` endpoint and structured intent classification |
+| v0 | C4–C6 | The shop's product search, explained three ways (keyword, semantic, hybrid) in C4; a new feature built spec-first with a coding agent; then a FastAPI service with a streaming `/ask` endpoint and structured intent classification |
 | Model lab | C7–C10 | A tiny GPT trained on shop product text; a small model fine-tuned to the shop's support voice that confidently invents a refund policy (the Cursor story, reproduced) |
 | v1 | C11 | Tool-using agent: `get_order`, `search_products`, `get_shipping_status`, `create_return_request` |
 | v2 | C12–C13 | LangGraph workflow with routing, Postgres checkpoints, human-approval interrupts and long-term memory |
@@ -147,6 +147,8 @@ Individual classes below shift these blocks when a simulation or lab needs more 
 
 **Module outcome:** students use coding agents like a teammate they manage: they give it context, write the spec, constrain what it may do, and review what it changes.
 
+**Class 4 is a deliberate theory break.** Embeddings and semantic search are hard, and they come back three times (C7, C14, C15), so we teach them once, early and in full. The spec-first work that used to fill Class 4 is now Class 4's homework (spec and failing tests for the deliverable), peer-reviewed in Class 5's warm-up.
+
 **Module deliverable (due Weekend 4 Saturday):**
 1. A pull request in an existing repository (the course shop or an approved open-source repo) containing a written spec, tests written before the implementation, the agent-assisted implementation, and a review note listing every problem they caught in the agent's output.
 2. ShopDesk API v0: a FastAPI service with a streaming endpoint, structured output, tests with a mocked model, and a per-request cost log.
@@ -174,27 +176,34 @@ Individual classes below shift these blocks when a simulation or lab needs more 
 
 **Homework:** `AGENTS.md` for the repo they will use for the module deliverable, plus a "wrong claims" log.
 
-#### Class 4 · Sun · Spec first: specs, acceptance criteria and tests
+#### Class 4 · Sun · Meaning as geometry: embeddings and semantic search
 
-**Goal:** Students write specs and tests that pin down behaviour before the agent writes any code.
+**Goal:** Students can explain how a search finds "something to keep my coffee hot" when no product contains those words, and why the same method ranks a bag that is *not* waterproof first for "waterproof bag".
+
+Materials: [run sheet](session-04-embeddings/RUNSHEET.md), [student handout](session-04-embeddings/STUDENT.md), and an offline [demo](session-04-embeddings/demo/README.md) that runs keyword, semantic and hybrid search side by side on a 40-product tea shop with a local embedding model (EmbeddingGemma, no API key).
+
+A theory class: slides, whiteboard and one terminal demo, no student laptops.
 
 **Concepts:**
-- Anatomy of a useful spec: problem, scope and non-goals, examples of behaviour, edge cases, acceptance tests, constraints (performance, security, dependencies).
-- Tests as an executable spec. Test-first with an agent: humans write failing tests, the agent makes them pass.
-- Guarding the tests: deny the agent permission to edit test files, or review test diffs first.
-- Small increments: one behaviour per prompt, commit after each green run.
+- Keyword search: the inverted index, BM25 in three intuitions, stopwords, and the vocabulary problem. BM25's limits shown on the tea shop (synonyms, one word with several meanings, negation, word order, spelling, numbers, zero results), the classic patches (synonym lists, stemming, fuzzy matching, phrase search, Boolean NOT, per-language analysers, learning to rank) and the catch in each, and why BM25 is not obsolete: it still wins on exact IDs, rare words and new names, and is one half of most production search.
+- Vectors from scratch: a vector as a point or an arrow; what one number means (designed axes vs learned ones); add, scale, length, dot product, normalise, average; dot product, cosine and distance (a worked 3-D example, and why they agree for length-1 vectors); storage (768 float32 numbers = 3 KB, the catalogue as a matrix); brute-force search as one matrix multiplication and a sort.
+- Meaning as coordinates: the distributional hypothesis, word2vec and its caveats (analogies, learned bias), reading a 2D projection honestly; why real scores never reach 0, and why thresholds must be measured.
+- How embedding models are made: contextual sentence vectors, contrastive training with in-batch and hard negatives, multilingual and image–text spaces (CLIP), query/document prefixes, bi-encoders vs cross-encoders, Matryoshka embeddings, choosing a model, re-embedding on model change.
+- Searching at scale: brute force vs approximate nearest neighbours, IVF, HNSW, quantization, recall; what a vector database adds; the filtering trap.
+- Failures and fixes: negation, numbers, identifiers, "always answers", similar vs relevant, long text; hybrid search with reciprocal rank fusion (plain, weighted, and routing IDs to BM25), where each of keyword, semantic and hybrid wins, metadata filters, rerankers, query rewriting, HyDE, thresholds; measuring with recall@5 and MRR.
+- Beyond search: recommendations, duplicates, clustering, few-shot classification, semantic caching, and embedding inversion as a privacy risk.
 
-**Demo:** the shop needs "buy two, get one free on tagged items". Run it from a one-line prompt, then from a spec plus tests. Compare: the vague version silently stacks with coupons and rounds differently.
+**Demo:** `python demo.py vectors` (one real vector: its numbers, the operations, its size, a brute-force search), `python demo.py tour` (ten queries: the hook, typos, Hindi, SKUs, negation, prices, a question with no answer) and `python demo.py eval` (20 labelled queries; recall@5 / MRR: keyword 0.56 / 0.57, semantic 0.95 / 0.88, plain hybrid 0.90 / 0.85, hybrid with IDs routed to BM25 0.95 / 0.93: plain fusion isn't automatically better, a tuned hybrid is best).
 
-**Simulation: Spec telephone (40 min).** Team A gets a card describing a feature's intended behaviour, including two subtle rules (for example, coupons apply before tax; free items never count toward the minimum order). Team A writes a spec in 10 minutes. Team B gives the spec to the agent unchanged and adds nothing. The instructor runs Team A's hidden acceptance tests against the result. Swap roles with a second feature. Debrief: list every ambiguity the agent filled in, and how. Agents don't ask; they guess plausibly.
+**Activities:** *Human embedding* (place 12 product cards on two axes, then add a third); *Find your pair* (contrastive training as a room mixer); *Human HNSW* (greedy graph search vs brute force, and the local-minimum trap); *Keyword or meaning?* (quick-fire vote).
 
-**Lab:** implement a pricing feature in the shop the spec-first way: write the spec, write failing tests (including zero quantity, coupon and promo interaction, rounding to cents, refunds of discounted items), lock the test directory, let the agent implement, review, commit.
-
-**Homework:** spec and failing tests for the module deliverable feature.
+**Homework:** break the tea shop (one query each where keyword wins, semantic wins, and both fail; add them to the labelled set and report recall@5), plus the spec and failing tests for the module deliverable.
 
 #### Class 5 · Sat · Reviewing agent work, choosing models, and when not to delegate
 
 **Goal:** Students catch what agents get wrong, and choose model, cost and level of delegation deliberately.
+
+**Warm-up:** peer review of the spec and failing tests set as Class 4 homework, in pairs, against the spec checklist in the [Class 4 handout](session-04-embeddings/STUDENT.md).
 
 **Concepts:**
 - A review checklist for agent diffs: does it meet the spec; are tests meaningful (no tautologies, not mocking the thing under test); scope creep and unrelated files; deleted or weakened tests; swallowed exceptions; new dependencies; secrets; matches conventions.
@@ -248,7 +257,7 @@ Individual classes below shift these blocks when a simulation or lab needs more 
 
 **Compute:** everything except the fine-tuning lab runs on a laptop CPU. The fine-tuning lab uses Google Colab's free GPU; the instructor also prepares a pre-trained checkpoint for anyone who can't train in time.
 
-#### Class 7 · Sat · Tokens and embeddings
+#### Class 7 · Sat · Tokens, and embeddings from the inside
 
 **Goal:** Students know how text becomes numbers, and why that explains costs and odd failures.
 
@@ -256,7 +265,7 @@ Individual classes below shift these blocks when a simulation or lab needs more 
 - Characters, words and byte-pair encoding (BPE). Vocabulary size trade-offs.
 - Token counts drive cost and context limits. The same sentence costs different amounts in different languages, in code, and with emoji.
 - Why models struggle to count letters or reverse strings.
-- Embeddings: a learned lookup table from token to vector. Similarity as geometry. Embeddings are learned, not designed.
+- Embeddings, second pass: inside a GPT, the first layer is a learned lookup table from token to vector. Contrast with Class 4's sentence embeddings: same idea (meaning as position), different job (predicting the next token vs comparing texts).
 
 **Simulation 1: Human BPE (25 min).** Write a tiny corpus on the board (`low lower lowest newer newest wider`). The class counts adjacent pair frequencies, merges the most common pair, rewrites the corpus, and repeats for five rounds. Then tokenize a new word (`slowest`) using only the merges learned.
 
@@ -265,8 +274,8 @@ Individual classes below shift these blocks when a simulation or lab needs more 
 **Lab:**
 1. Implement a minimal BPE in about 50 lines: train merges, encode, decode, round-trip test.
 2. Compare it against `tiktoken` on the same text.
-3. Embed 30 shop product descriptions with an API, compute cosine similarities, find nearest neighbours, plot in 2D with PCA.
-4. Find a failure: for example, "not waterproof" sits close to "waterproof". Keep it; it returns in the RAG classes.
+3. Load the token embedding table of a small pretrained model (GPT-2) and find the nearest neighbours of a few tokens (" tea", " coffee", " Monday", " 7"). Compare with Class 4's sentence-level neighbours: what does a token vector know that a sentence vector doesn't, and the reverse?
+4. Revisit Class 4's "waterproof bag" failure: explain it with what you now know about tokens and training data.
 
 **Homework:** three surprising tokenizations and an explanation of each.
 
@@ -407,7 +416,7 @@ Individual classes below shift these blocks when a simulation or lab needs more 
 - Chunking strategies (fixed size, recursive, by heading) and metadata (document, section, effective date).
 - Hybrid search: Postgres full-text search plus vectors, merged with reciprocal rank fusion. Reranking. Query rewriting.
 - When not to use vectors: exact IDs and structured lookups belong in SQL.
-- Remember the "not waterproof" failure from Class 7.
+- Builds on Class 4: the theory of embeddings, HNSW, hybrid search and RRF was taught there; here it is implemented in pgvector and measured on the handbook. Remember the "waterproof bag" failure and that hybrid lost to semantic on the tea shop queries: measure before choosing.
 
 **Demo:** ask ShopDesk "Can I use my subscription on two devices?" without retrieval (it invents an answer) and with retrieval (it quotes the policy).
 
@@ -617,7 +626,10 @@ Individual classes below shift these blocks when a simulation or lab needs more 
 | Be the agent loop | C2 | Unplugged role-play | 35 | The model is stateless; the runtime acts; history is re-sent |
 | Fault injection (`timeout`, `stale`) | C2 | Software | 30 | Reading traces; runaway loops |
 | Rules-file golf | C3 | Game | 30 | What context actually changes agent behaviour |
-| Spec telephone | C4 | Team game | 40 | Agents fill ambiguity with plausible guesses |
+| Human embedding | C4 | Unplugged, whiteboard | 12 | Meaning as position; more dimensions separate more things |
+| Find your pair | C4 | Room mixer | 6 | Contrastive training: pull pairs together, push the rest apart |
+| Human HNSW | C4 | Unplugged graph walk | 8 | Approximate search trades recall for speed; local minima |
+| Keyword or meaning? | C4 | Quick-fire vote | 4 | Which queries need keywords, meaning, or neither |
 | Spot the plant | C5 | Review race | 30 | Typical defects in agent-written code |
 | Delegation auction | C5 | Card sort | 25 | Reversibility × verifiability decides delegation |
 | Flaky provider | C6 | Software leaderboard | 30 | Timeouts, retries and validation |
@@ -725,9 +737,10 @@ Individual classes below shift these blocks when a simulation or lab needs more 
 |---|---|
 | Before C1 | Placement quiz; spare keys; printed role cards for "Be the agent loop" |
 | Before C3 | Three curated open-source repos with known good first tasks; rules-file golf repo with hidden checks |
+| Before C4 | Tea shop embeddings demo (done: `session-04-embeddings/demo`); 12 human-embedding cards; 20 find-your-pair cards; HNSW graph slide |
 | Before C5 | Six planted-defect PRs; delegation auction cards |
 | Before C6 | Flaky LLM proxy (random 429s, 500s, stalls, malformed JSON) and load script |
-| Before C7 | Shop product descriptions corpus; BPE and embeddings notebook |
+| Before C7 | BPE notebook; GPT-2 token-embedding notebook |
 | Before C9 | Dice sampling cards; pre-trained fallback checkpoint |
 | Before C10 | Colab LoRA notebook tested on a free GPU; pairwise preference sheets |
 | Before C11 | ShopDesk starter repo with seed data; poor and good tool sets |

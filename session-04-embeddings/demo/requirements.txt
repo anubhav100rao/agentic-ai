@@ -1,0 +1,3 @@
+# Only needed to embed new text. The cached demo runs with numpy alone.
+numpy
+fastembed
